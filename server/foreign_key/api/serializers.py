@@ -12,7 +12,7 @@ class MovieSerializer(serializers.ModelSerializer):
         queryset = Actor.objects.all(),
         write_only=True
     )
-    actor_details = ActorSerializer(source=actor, read_only=True)
+    actor_details = ActorSerializer(source='actor', read_only=True)
     
     class Meta:
         model = Movie
